@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eapp-deployment
+spec:
+  selector:
+    matchLabels:
+      app: eapp
+  replicas: 2 # tells deployment to run 2 pods matching the template
+  template:
+    metadata:
+      labels:
+        app: eapp
+    spec:
+      containers:
+      - name: store
+        image: philippaul/node-mongo-db:02
+      - name: mongo
+        image: mongo:latest
